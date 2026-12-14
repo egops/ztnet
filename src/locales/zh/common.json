@@ -502,6 +502,124 @@
 			"dnsPushText3": "在 macOS、iOS、Windows 和 Android 上，ZeroTier 可以自动为特定域添加 DNS 服务器。它不设置或托管 DNS 服务器。您必须托管您自己的服务器。",
 			"dnsPushText4": "如果您将 zt.example.com 配置为您的搜索域，并且将 10.147.20.1 配置为服务器地址，那么您的计算机将要求 10.147.20.1 查找以 zt.example.com 结尾的主机名的 IP 地址。",
 			"dnsPushText5": "必须在每个客户端上启用 allowDNS 选项。在每个网络详情的 UI 中，靠近允许管理复选框附近有一个复选框。"
+		},
+		"flowRules": {
+			"title": "Flow Rules",
+			"subtitle": "用“谁可以访问谁的哪些服务”来写规则。保存前先看生成结果。",
+			"mode": {
+				"graphical": "图形",
+				"text": "文本"
+			},
+			"tabs": {
+				"accessRules": "访问规则",
+				"groups": "分组与权限",
+				"members": "成员分配"
+			},
+			"policy": {
+				"title": "当前策略",
+				"layer2": "二层过滤",
+				"layer2On": "仅 IPv4 / IPv6 / ARP",
+				"layer2Off": "关闭",
+				"unmatched": "未匹配流量",
+				"rules": "访问规则",
+				"groups": "分组",
+				"capabilities": "例外权限",
+				"none": "无",
+				"countRules": "{count} 条",
+				"countGroups": "{count} 个",
+				"statelessNote": "规则没有连接状态。放行一个服务时，界面会同时生成回程所需的规则，并在预览里写明。"
+			},
+			"columns": {
+				"source": "来源",
+				"action": "动作",
+				"target": "目标",
+				"service": "服务"
+			},
+			"action": {
+				"allow": "允许",
+				"deny": "拒绝"
+			},
+			"endpoint": {
+				"all": "所有成员",
+				"groupValue": "分组取值",
+				"device": "设备"
+			},
+			"services": {
+				"all": "全部服务",
+				"ping": "Ping",
+				"https": "HTTPS 443",
+				"http": "HTTP 80",
+				"ssh": "SSH 22",
+				"dns": "DNS 53"
+			},
+			"addRule": "添加规则",
+			"edit": "编辑",
+			"remove": "删除",
+			"noRules": "还没有访问规则。",
+			"ruleLabel": "标签（可选）",
+			"ruleLabelPlaceholder": "例如：允许 SSH 到服务器",
+			"summary": {
+				"empty": "没有访问规则。未匹配流量按左侧策略处理。",
+				"withRules": "规则依次为：{rules}。"
+			},
+			"groups": {
+				"title": "分组",
+				"new": "新建",
+				"newGroupName": "分组",
+				"newValueName": "取值",
+				"sidebarMeta": "{values} 个取值 · {rules} 条规则在用",
+				"editTitle": "编辑分组：{name}",
+				"name": "名称",
+				"id": "编号",
+				"values": "取值",
+				"addValue": "添加取值",
+				"displayName": "显示名称",
+				"numericValue": "数值",
+				"memberCount": "成员数",
+				"usedByRules": "被哪些规则使用",
+				"cannotDeleteValue": "某个取值还被规则使用时，不能直接删除。先改掉或删掉那些规则。",
+				"saveGroup": "保存分组",
+				"emptyHint": "选择一个分组或例外权限，或新建一个。"
+			},
+			"capabilities": {
+				"title": "例外权限",
+				"newName": "管理员",
+				"grantedCount": "{count} 台设备已授予",
+				"editTitle": "编辑权限：{name}",
+				"description": "拥有此权限的成员可以绕过允许/拒绝访问规则，但不能绕过强制的二层丢弃。"
+			},
+			"members": {
+				"description": "为每台设备选择分组，并开关例外权限。改动只留在本页，确认后再保存分配。",
+				"search": "搜索成员名称或地址",
+				"filterAll": "全部",
+				"filterUngrouped": "未分组",
+				"filterExceptions": "已授予例外",
+				"bulkSelected": "已选 {count} 台，可批量设为同一分组：",
+				"member": "成员",
+				"address": "ZeroTier 地址",
+				"unset": "未设置",
+				"empty": "没有匹配的成员。",
+				"footerNote": "勾选多台设备后，可以一次改成同一分组。",
+				"unsaved": "{count} 台设备有未保存的改动。",
+				"saveAssignment": "保存分配"
+			},
+			"preview": {
+				"title": "保存前预览",
+				"description": "这里会显示生成的规则文本。若规则含图形界面不支持的高级写法，界面会保持文本模式。",
+				"compileOk": "编译通过",
+				"compileFailed": "编译失败"
+			},
+			"restoreDefault": "恢复默认",
+			"saving": "保存中…",
+			"textOnlyNotice": "这些规则无法用图形界面表达（含高级写法或手写源码），已保留在文本模式，不会被改写。",
+			"parseReason": "原因：{reason}",
+			"toast": {
+				"saved": "Flow rules 已更新",
+				"cannotGraphical": "这些规则无法切换到图形模式，请留在文本模式以免被改写。",
+				"compileFailed": "第 {line} 行编译失败：{message}",
+				"membersSaved": "成员分配已保存",
+				"membersSaveFailed": "保存成员分配失败"
+			}
 		}
 	},
 	"memberStatusLog": {

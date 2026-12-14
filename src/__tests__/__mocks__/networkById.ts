@@ -90,6 +90,22 @@ jest.mock("../../utils/api", () => ({
 			Update: {
 				useMutation: () => ({
 					mutate: jest.fn(),
+					mutateAsync: jest.fn(),
+					isPending: false,
+				}),
+			},
+			Tags: {
+				useMutation: () => ({
+					mutate: jest.fn(),
+					mutateAsync: jest.fn(),
+					isPending: false,
+				}),
+			},
+			getMemberById: {
+				useQuery: () => ({
+					data: {},
+					isLoading: false,
+					refetch: jest.fn(),
 				}),
 			},
 		},
@@ -150,11 +166,14 @@ jest.mock("../../utils/api", () => ({
 			getFlowRule: {
 				useMutation: () => ({
 					mutate: jest.fn(),
+					data: undefined,
+					isPending: false,
 				}),
 			},
 			setFlowRule: {
 				useMutation: () => ({
 					mutate: jest.fn(),
+					isPending: false,
 				}),
 			},
 			deleteNetwork: {

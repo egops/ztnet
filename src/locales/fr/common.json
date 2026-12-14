@@ -502,6 +502,124 @@
 			"dnsPushText3": "Sur macOS, iOS, Windows et Android, ZeroTier peut ajouter automatiquement des serveurs DNS pour un domaine spécifique. Il ne configure ni n’héberge de serveur DNS. Vous devez héberger le vôtre.",
 			"dnsPushText4": "Si vous configurez zt.exemple.com comme domaine de recherche et 10.147.20.1 comme adresse de serveur, votre ordinateur demandera à 10.147.20.1 de rechercher les adresses IP des noms d'hôtes se terminant par zt.exmple.com.",
 			"dnsPushText5": "Cela doit être activé sur chaque client avec l'option allowDNS. Il y a une case à cocher dans l'interface utilisateur dans les détails de chaque réseau, à côté de la case Autoriser les réseaux gérés."
+		},
+		"flowRules": {
+			"title": "Flow Rules",
+			"subtitle": "Describe who can reach whose services. Preview the generated rules before saving.",
+			"mode": {
+				"graphical": "Graphical",
+				"text": "Text"
+			},
+			"tabs": {
+				"accessRules": "Access rules",
+				"groups": "Groups & permissions",
+				"members": "Member assignment"
+			},
+			"policy": {
+				"title": "Current policy",
+				"layer2": "Layer-2 filter",
+				"layer2On": "IPv4 / IPv6 / ARP only",
+				"layer2Off": "Off",
+				"unmatched": "Unmatched traffic",
+				"rules": "Access rules",
+				"groups": "Groups",
+				"capabilities": "Exception permissions",
+				"none": "None",
+				"countRules": "{count}",
+				"countGroups": "{count}",
+				"statelessNote": "Rules are stateless. Allowing a service also generates the return-path rules shown in the preview."
+			},
+			"columns": {
+				"source": "Source",
+				"action": "Action",
+				"target": "Target",
+				"service": "Service"
+			},
+			"action": {
+				"allow": "Allow",
+				"deny": "Deny"
+			},
+			"endpoint": {
+				"all": "All members",
+				"groupValue": "Group value",
+				"device": "Device"
+			},
+			"services": {
+				"all": "All services",
+				"ping": "Ping",
+				"https": "HTTPS 443",
+				"http": "HTTP 80",
+				"ssh": "SSH 22",
+				"dns": "DNS 53"
+			},
+			"addRule": "Add rule",
+			"edit": "Edit",
+			"remove": "Remove",
+			"noRules": "No access rules yet.",
+			"ruleLabel": "Label (optional)",
+			"ruleLabelPlaceholder": "e.g. Allow SSH to servers",
+			"summary": {
+				"empty": "No access rules. Unmatched traffic follows the policy on the left.",
+				"withRules": "Rules in order: {rules}."
+			},
+			"groups": {
+				"title": "Groups",
+				"new": "New",
+				"newGroupName": "group",
+				"newValueName": "value",
+				"sidebarMeta": "{values} values · {rules} rules in use",
+				"editTitle": "Edit group: {name}",
+				"name": "Name",
+				"id": "ID",
+				"values": "Values",
+				"addValue": "Add value",
+				"displayName": "Display name",
+				"numericValue": "Value",
+				"memberCount": "Members",
+				"usedByRules": "Used by rules",
+				"cannotDeleteValue": "A value still used by a rule cannot be deleted. Change or remove those rules first.",
+				"saveGroup": "Save group",
+				"emptyHint": "Select a group or exception permission, or create one."
+			},
+			"capabilities": {
+				"title": "Exception permissions",
+				"newName": "administrator",
+				"grantedCount": "{count} devices granted",
+				"editTitle": "Edit permission: {name}",
+				"description": "Members with this permission may override allow/deny access rules, but not the forced layer-2 drop."
+			},
+			"members": {
+				"description": "Choose a group value for each device and toggle exception permissions. Changes stay on this page until you save the assignment.",
+				"search": "Search member name or address",
+				"filterAll": "All",
+				"filterUngrouped": "Ungrouped",
+				"filterExceptions": "Exceptions granted",
+				"bulkSelected": "{count} selected — set the same group:",
+				"member": "Member",
+				"address": "ZeroTier address",
+				"unset": "Not set",
+				"empty": "No members match.",
+				"footerNote": "Select multiple devices to assign the same group at once.",
+				"unsaved": "{count} devices have unsaved changes.",
+				"saveAssignment": "Save assignment"
+			},
+			"preview": {
+				"title": "Preview before save",
+				"description": "Generated rules text. If rules use advanced constructs the graphical editor cannot express, stay in text mode.",
+				"compileOk": "Compile OK",
+				"compileFailed": "Compile failed"
+			},
+			"restoreDefault": "Restore default",
+			"saving": "Saving…",
+			"textOnlyNotice": "These rules cannot be shown graphically (advanced constructs or hand-written source). They are left unchanged in text mode.",
+			"parseReason": "Reason: {reason}",
+			"toast": {
+				"saved": "Flow rules updated successfully",
+				"cannotGraphical": "These rules cannot be opened in graphical mode. Stay in text mode so they are not rewritten.",
+				"compileFailed": "Compile failed at line {line}: {message}",
+				"membersSaved": "Member assignments saved",
+				"membersSaveFailed": "Failed to save member assignments"
+			}
 		}
 	},
 	"memberStatusLog": {
